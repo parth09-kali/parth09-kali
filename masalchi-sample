@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masalchi by Atul Kochhar – Modern Indian Street Food, Wembley Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --burgundy: #5C1A1A;
+    --deep-red: #8B2626;
+    --charcoal: #1A1410;
+    --warm-black: #0F0C09;
+    --cream: #F5EDD8;
+    --off-white: #FAF6EE;
+    --spice-orange: #C2440F;
+    --forest: #1C3028;
+    --text-muted: #A89070;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-black);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 80px;
+    transition: background 0.4s ease, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(15, 12, 9, 0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--gold); text-decoration: none;
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .nav-logo span { font-size: 0.55rem; letter-spacing: 0.3em; font-weight: 300; color: var(--text-muted); font-family: 'Jost', sans-serif; text-transform: uppercase; margin-top: 3px; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    position: relative; padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold); color: var(--warm-black) !important;
+    padding: 10px 22px !important; font-weight: 600 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== HERO ===== */
+  #hero {
+    height: 100vh; min-height: 700px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(139,38,38,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 70%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      linear-gradient(160deg, #0F0C09 0%, #1A100A 40%, #0A0A08 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-rule='evenodd'%3E%3Cpath d='M40 0l5 15h15l-12 9 5 15-13-9-13 9 5-15-12-9h15z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+  .hero-image-collage {
+    position: absolute; inset: 0;
+  }
+  .hero-img-panel {
+    position: absolute;
+    background-size: cover; background-position: center;
+    opacity: 0;
+    animation: fadeReveal 1.2s ease forwards;
+  }
+  .hero-img-1 {
+    top: 0; right: 0; width: 45%; height: 55%;
+    background-image: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-restaurant-wembley-park-masalchi.jpg');
+    animation-delay: 0.3s;
+    clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-img-2 {
+    bottom: 0; right: 5%; width: 35%; height: 48%;
+    background-image: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-food-wembley-restaurant.jpg');
+    animation-delay: 0.5s;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 5% 100%);
+  }
+  .hero-img-3 {
+    top: 15%; right: 28%; width: 20%; height: 30%;
+    background-image: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/masalchi-cocktails-indian-restaurant-wembley.jpg');
+    animation-delay: 0.7s; border-radius: 2px;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(15,12,9,0.92) 0%, rgba(15,12,9,0.65) 45%, rgba(15,12,9,0.1) 100%);
+  }
+  @keyframes fadeReveal {
+    to { opacity: 1; }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1300px; width: 100%; padding: 0 4rem;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: slideUp 0.8s ease 0.4s forwards;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 0.3em;
+    opacity: 0; animation: slideUp 0.9s ease 0.6s forwards;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+    font-weight: 300;
+  }
+  .hero-subtitle {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 400;
+    margin-bottom: 2.5rem; max-width: 520px; line-height: 2;
+    opacity: 0; animation: slideUp 0.9s ease 0.8s forwards;
+  }
+  .hero-desc {
+    font-size: 1rem; font-weight: 300; color: rgba(245,237,216,0.75);
+    max-width: 440px; line-height: 1.8; margin-bottom: 3rem;
+    opacity: 0; animation: slideUp 0.9s ease 0.9s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+    opacity: 0; animation: slideUp 0.9s ease 1s forwards;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--warm-black);
+    padding: 14px 36px; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.3s ease;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    padding: 13px 36px; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 500;
+    border: 1px solid rgba(245,237,216,0.3); cursor: pointer;
+    transition: all 0.3s ease; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeIn 1s ease 1.5s forwards;
+    cursor: pointer;
+  }
+  .hero-scroll span { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.3; transform: scaleY(0.6) translateY(-10px); } 50% { opacity: 1; transform: scaleY(1) translateY(0); } }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee-section {
+    background: var(--gold);
+    padding: 16px 0; overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marqueeMove 25s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    font-weight: 600; color: var(--warm-black); padding: 0 3rem;
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .marquee-item::after { content: '✦'; font-size: 0.5rem; }
+  @keyframes marqueeMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== SECTION COMMONS ===== */
+  section { padding: 8rem 4rem; position: relative; }
+  .section-inner { max-width: 1300px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px; height: 1px; background: var(--gold);
+    margin: 2rem 0;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--charcoal); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8rem; align-items: center;
+  }
+  .about-image-stack { position: relative; height: 600px; }
+  .about-img-main {
+    position: absolute; top: 0; left: 0; right: 10%;
+    height: 80%;
+    background: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-restaurant-wembley-park-masalchi.jpg') center/cover;
+    border-radius: 2px;
+  }
+  .about-img-accent {
+    position: absolute; bottom: 0; right: 0; width: 55%;
+    height: 45%;
+    background: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-food-wembley-restaurant.jpg') center/cover;
+    border: 4px solid var(--charcoal);
+    border-radius: 2px;
+  }
+  .about-badge {
+    position: absolute; top: 50%; left: -30px; transform: translateY(-50%);
+    background: var(--gold); color: var(--warm-black);
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700;
+    line-height: 1; z-index: 10;
+  }
+  .about-badge small { font-family: 'Jost', sans-serif; font-size: 0.45rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; }
+  .about-text p { color: rgba(245,237,216,0.7); line-height: 1.9; font-weight: 300; margin-bottom: 1.5rem; }
+  .about-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-style: italic; color: var(--gold);
+    margin-top: 2rem; font-weight: 300;
+  }
+  .about-signature small { display: block; font-family: 'Jost', sans-serif; font-size: 0.6rem; font-style: normal; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* ===== MENU HIGHLIGHT ===== */
+  #menu { background: var(--warm-black); }
+  .menu-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; margin-bottom: 5rem; align-items: end; }
+  .menu-intro-right p { color: rgba(245,237,216,0.65); line-height: 1.9; font-weight: 300; }
+  .menu-tabs {
+    display: flex; gap: 0; margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(245,237,216,0.1);
+  }
+  .menu-tab {
+    padding: 1rem 2rem; font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 500; color: var(--text-muted);
+    background: none; border: none; cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.3s; position: relative;
+  }
+  .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-tab:hover { color: var(--cream); }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .menu-card {
+    background: var(--charcoal); padding: 2.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .menu-card:hover { transform: translateY(-4px); }
+  .menu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s ease;
+  }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-card-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .menu-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .menu-card p { font-size: 0.8rem; color: rgba(245,237,216,0.55); line-height: 1.7; font-weight: 300; margin-bottom: 1rem; }
+  .menu-card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); font-weight: 600; }
+  .menu-card-tags { display: flex; gap: 0.5rem; margin-top: 0.8rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 2px; font-weight: 600;
+  }
+  .tag-v { background: rgba(60,120,60,0.2); color: #7DC97D; border: 1px solid rgba(60,120,60,0.3); }
+  .tag-s { background: rgba(194,68,15,0.2); color: #E8704A; border: 1px solid rgba(194,68,15,0.3); }
+  .menu-cta { text-align: center; margin-top: 3rem; }
+
+  /* ===== EXPERIENCE ===== */
+  #experience {
+    background: linear-gradient(160deg, #140A08 0%, #1C0F0A 50%, #0F0C09 100%);
+    padding: 8rem 4rem;
+  }
+  .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 5rem; }
+  .exp-card {
+    padding: 3rem 2rem; text-align: center;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,168,76,0.08);
+    transition: all 0.4s ease; position: relative; overflow: hidden;
+  }
+  .exp-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 80%, rgba(201,168,76,0.08), transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .exp-card:hover { border-color: rgba(201,168,76,0.3); }
+  .exp-card:hover::after { opacity: 1; }
+  .exp-icon {
+    font-size: 2.5rem; margin-bottom: 1.5rem; display: block;
+    filter: sepia(0.3) saturate(1.5);
+  }
+  .exp-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .exp-card p { font-size: 0.82rem; color: rgba(245,237,216,0.55); line-height: 1.8; font-weight: 300; }
+
+  /* ===== GALLERY ===== */
+  #gallery { background: var(--charcoal); padding: 0; overflow: hidden; }
+  .gallery-header { padding: 6rem 4rem 3rem; }
+  .gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 3px;
+  }
+  .gal-item {
+    position: relative; overflow: hidden;
+    background: var(--warm-black);
+    cursor: pointer;
+  }
+  .gal-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: saturate(0.85) brightness(0.9);
+  }
+  .gal-item:hover img { transform: scale(1.08); filter: saturate(1.1) brightness(1); }
+  .gal-item-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,12,9,0.7), transparent 50%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .gal-item:hover .gal-item-overlay { opacity: 1; }
+  .gal-1 { grid-column: span 3; grid-row: span 2; }
+  .gal-2 { grid-column: span 2; grid-row: span 1; }
+  .gal-3 { grid-column: span 1; grid-row: span 1; }
+  .gal-4 { grid-column: span 2; grid-row: span 1; }
+  .gal-5 { grid-column: span 1; grid-row: span 1; }
+
+  /* ===== EVENTS ===== */
+  #events { background: var(--warm-black); }
+  .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .event-card {
+    position: relative; overflow: hidden; height: 450px;
+    cursor: pointer;
+  }
+  .event-bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    transition: transform 0.6s ease;
+  }
+  .event-card:hover .event-bg { transform: scale(1.06); }
+  .event-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,12,9,0.95) 0%, rgba(15,12,9,0.4) 60%, transparent 100%);
+    transition: background 0.4s;
+  }
+  .event-card:hover .event-overlay { background: linear-gradient(to top, rgba(15,12,9,0.98) 0%, rgba(15,12,9,0.6) 70%, rgba(15,12,9,0.2) 100%); }
+  .event-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem; }
+  .event-date { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .event-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .event-content p { font-size: 0.8rem; color: rgba(245,237,216,0.65); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; }
+  .event-link {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    text-decoration: none; display: flex; align-items: center; gap: 0.7rem; font-weight: 600;
+    transition: gap 0.3s;
+  }
+  .event-link:hover { gap: 1.2rem; }
+  .event-link::after { content: '→'; }
+
+  /* ===== QUOTE ===== */
+  #quote {
+    background: var(--burgundy);
+    padding: 7rem 4rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #quote::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.06'%3E%3Cpath d='M30 0l4 12h12l-10 7 4 12-10-7-10 7 4-12-10-7h12z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 300; font-style: italic; color: var(--cream);
+    max-width: 900px; margin: 0 auto 2rem; line-height: 1.5; position: relative;
+  }
+  .quote-text::before { content: '\201C'; font-size: 6rem; color: var(--gold); opacity: 0.3; position: absolute; top: -2rem; left: -2rem; font-family: 'Cormorant Garamond', serif; line-height: 1; }
+  .quote-attr { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+
+  /* ===== LOCATION ===== */
+  #location { background: var(--charcoal); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .location-info h2 { margin-bottom: 2rem; }
+  .location-detail {
+    display: flex; gap: 1.5rem; padding: 2rem 0;
+    border-bottom: 1px solid rgba(245,237,216,0.08);
+  }
+  .location-icon { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .location-detail h4 { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .location-detail p { font-size: 0.9rem; color: var(--cream); line-height: 1.7; font-weight: 300; }
+  .location-detail a { color: var(--gold); text-decoration: none; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; }
+  .hours-row { font-size: 0.82rem; color: rgba(245,237,216,0.7); font-weight: 300; padding: 0.2rem 0; }
+  .hours-row strong { color: var(--cream); font-weight: 500; }
+  .map-container {
+    position: relative; height: 100%; min-height: 500px;
+    background: #1a1a1a; overflow: hidden; border-radius: 2px;
+  }
+  .map-placeholder {
+    width: 100%; height: 100%; min-height: 500px;
+    background: linear-gradient(135deg, #1A1410, #242018);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .map-placeholder-icon { font-size: 3rem; }
+  .map-placeholder p { font-size: 0.8rem; color: var(--text-muted); text-align: center; line-height: 1.6; }
+  .map-placeholder a {
+    background: var(--gold); color: var(--warm-black); padding: 12px 28px;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+    text-decoration: none; display: inline-block; margin-top: 0.5rem;
+    transition: background 0.3s;
+  }
+  .map-placeholder a:hover { background: var(--gold-light); }
+
+  /* ===== RESERVATION ===== */
+  #reservation {
+    background: var(--warm-black); padding: 8rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #reservation::before {
+    content: ''; position: absolute; top: -200px; left: 50%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%);
+    transform: translateX(-50%);
+  }
+  .reservation-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .reservation-inner .section-label { justify-content: center; }
+  .reservation-inner .section-label::before { display: none; }
+  .reservation-inner p { color: rgba(245,237,216,0.65); font-size: 1rem; line-height: 1.8; font-weight: 300; margin: 1.5rem 0 3rem; }
+  .reservation-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; text-align: left; }
+  .form-group label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(245,237,216,0.12);
+    color: var(--cream); padding: 14px 16px; font-size: 0.88rem;
+    font-family: 'Jost', sans-serif; font-weight: 300;
+    outline: none; transition: border-color 0.3s; border-radius: 0;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: #1A1410; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { margin-top: 1rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--warm-black); border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 5rem 4rem 2.5rem;
+  }
+  .footer-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  .footer-brand .brand-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600;
+    color: var(--gold); letter-spacing: 0.05em; margin-bottom: 0.3rem;
+  }
+  .footer-brand .brand-sub {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1.5rem;
+  }
+  .footer-brand p { font-size: 0.85rem; color: rgba(245,237,216,0.55); line-height: 1.8; font-weight: 300; max-width: 280px; }
+  .footer-social { display: flex; gap: 1rem; margin-top: 2rem; }
+  .social-link {
+    width: 38px; height: 38px; border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); text-decoration: none; font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--gold); color: var(--warm-black); }
+  .footer-col h4 {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem; font-weight: 600;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col ul li a {
+    font-size: 0.85rem; color: rgba(245,237,216,0.55); text-decoration: none;
+    font-weight: 300; transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-col p { font-size: 0.85rem; color: rgba(245,237,216,0.55); line-height: 1.8; font-weight: 300; }
+  .footer-col a.tel { color: var(--gold); text-decoration: none; font-size: 1rem; display: block; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif; }
+  .footer-bottom {
+    max-width: 1300px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; border-top: 1px solid rgba(245,237,216,0.06);
+  }
+  .footer-bottom p { font-size: 0.7rem; color: rgba(245,237,216,0.3); letter-spacing: 0.05em; }
+
+  /* ===== MODAL / LIGHTBOX ===== */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.95); display: none;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+  .lightbox-close {
+    position: absolute; top: 2rem; right: 2rem;
+    font-size: 2rem; color: var(--cream); cursor: pointer;
+    background: none; border: none; line-height: 1;
+  }
+
+  /* ===== REVEAL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== MOBILE MENU ===== */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px;
+  }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--cream); transition: all 0.3s; }
+  .mobile-menu {
+    position: fixed; inset: 0; background: var(--warm-black); z-index: 900;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    transform: translateY(-100%); transition: transform 0.5s ease;
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300;
+    color: var(--cream); text-decoration: none; transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 0 2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 6rem 2rem; }
+    .about-grid, .menu-intro, .location-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image-stack { height: 400px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .gallery-mosaic { grid-template-rows: 200px 200px; }
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .events-grid { grid-template-columns: 1fr; }
+    .event-card { height: 320px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-content { padding: 0 2rem; }
+  }
+  @media (max-width: 640px) {
+    .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-1, .gal-2, .gal-3, .gal-4, .gal-5 { grid-column: span 1; grid-row: span 1; height: 200px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero-img-1, .hero-img-2, .hero-img-3 { opacity: 0.3 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobileMenu()">Our Story</a>
+  <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+  <a href="#events" onclick="closeMobileMenu()">Events</a>
+  <a href="#location" onclick="closeMobileMenu()">Visit</a>
+  <a href="#reservation" onclick="closeMobileMenu()" style="color: var(--gold);">Book a Table</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    Masalchi
+    <span>by Atul Kochhar · Wembley Park</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Visit</a></li>
+    <li><a href="#reservation" class="nav-cta">Reserve</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-image-collage">
+    <div class="hero-img-panel hero-img-1"></div>
+    <div class="hero-img-panel hero-img-2"></div>
+    <div class="hero-img-panel hero-img-3"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Modern Indian Street Food</div>
+    <h1 class="hero-title">
+      Masalchi<br>
+      <em>by Atul Kochhar</em>
+    </h1>
+    <p class="hero-subtitle">Wembley Park · London · Just Steps from the Stadium</p>
+    <p class="hero-desc">
+      Where the vibrant soul of India meets the heart of London. Fragrant spices, bold flavours, and Desi-inspired cocktails in one unforgettable space.
+    </p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore the Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-line"></div>
+    <span>Scroll to discover</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Modern Indian Cuisine</div>
+    <div class="marquee-item">Street Food & Sharing Plates</div>
+    <div class="marquee-item">Desi Cocktails</div>
+    <div class="marquee-item">Wembley Park</div>
+    <div class="marquee-item">Atul Kochhar</div>
+    <div class="marquee-item">Open Daily</div>
+    <div class="marquee-item">Private Dining</div>
+    <div class="marquee-item">Modern Indian Cuisine</div>
+    <div class="marquee-item">Street Food & Sharing Plates</div>
+    <div class="marquee-item">Desi Cocktails</div>
+    <div class="marquee-item">Wembley Park</div>
+    <div class="marquee-item">Atul Kochhar</div>
+    <div class="marquee-item">Open Daily</div>
+    <div class="marquee-item">Private Dining</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-stack reveal">
+        <div class="about-img-main"></div>
+        <div class="about-img-accent"></div>
+        <div class="about-badge">
+          <span>★★</span>
+          <small>Michelin</small>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label reveal">Our Story</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          The <em>Spice Master's</em><br>Street Food Vision
+        </h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <div class="reveal reveal-delay-2">
+          <p>Masalchi celebrates the Masalchi – the traditional spice blender who curates flavours with an artisan's precision. Chef Atul Kochhar, the first Indian chef to receive a Michelin star in the UK, brings this ancient tradition to a vibrant, contemporary stage at Wembley Park.</p>
+          <p>Our cuisine is hearty yet simple, offering colourful dishes including fragrant curries, juicy grills, satisfying half-plates, and the most adventurous Desi cocktail menu in London.</p>
+          <p>Located moments from Wembley Stadium, the OVO Arena, and London Designer Outlet – Masalchi is your go-to destination before the show, after the game, or any day you crave bold, honest flavour.</p>
+        </div>
+        <div class="about-signature reveal reveal-delay-3">
+          Atul Kochhar
+          <small>Executive Chef & Founder</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="menu-intro">
+      <div>
+        <div class="section-label reveal">The Menu</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          A Journey Through<br><em>India's Streets</em>
+        </h2>
+        <div class="divider reveal reveal-delay-2"></div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p>Every dish is made using the finest ingredients and traditional techniques, modernised with a chef's finesse. From smoky tandoori grills to spiced chaats, fragrant curries to creamy Handi Masala Kalia — every plate tells a story.</p>
+        <br>
+        <p>Vegan and vegetarian options across the full menu. Ask your server for allergen information.</p>
+      </div>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="switchTab(this,'starters')">Small Plates</button>
+      <button class="menu-tab" onclick="switchTab(this,'grills')">Grills & Kebabs</button>
+      <button class="menu-tab" onclick="switchTab(this,'curries')">Curries & Mains</button>
+      <button class="menu-tab" onclick="switchTab(this,'drinks')">Drinks & Desserts</button>
+    </div>
+
+    <div id="starters" class="menu-panel active">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥟</span>
+          <h3>Punjabi Samosa</h3>
+          <p>Crispy pastry filled with spiced potato and peas, served with mint chutney and tamarind.</p>
+          <div class="menu-card-price">£7.50</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegan</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🌮</span>
+          <h3>Papdi Chaat</h3>
+          <p>Tangy, sweet and spicy street food with crispy discs, yoghurt, sev and chutneys.</p>
+          <div class="menu-card-price">£9.00</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegetarian</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🍗</span>
+          <h3>Chicken 65</h3>
+          <p>Fiery, deep-fried chicken marinated in southern Indian spices. Addictively crispy.</p>
+          <div class="menu-card-price">£11.50</div>
+          <div class="menu-card-tags"><span class="tag tag-s">Spicy</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🦑</span>
+          <h3>Masala Squid</h3>
+          <p>Flash-fried calamari with coastal spice rub, coconut chutney and curry leaf aioli.</p>
+          <div class="menu-card-price">£13.00</div>
+          <div class="menu-card-tags"><span class="tag tag-s">Spicy</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🧅</span>
+          <h3>Onion Bhajia</h3>
+          <p>Golden crispy fritters with caramelised onion, cumin and coriander leaf.</p>
+          <div class="menu-card-price">£6.50</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegan</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥩</span>
+          <h3>Seekh Kebab Platter</h3>
+          <p>Hand-rolled minced lamb kebabs with charred pepper and roasted garlic raita.</p>
+          <div class="menu-card-price">£14.00</div>
+          <div class="menu-card-tags"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="grills" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <span class="menu-card-emoji">🔥</span>
+          <h3>Tandoori Lamb Chops</h3>
+          <p>Slow-marinated French-trimmed chops, charred in the clay oven. Masalchi's signature.</p>
+          <div class="menu-card-price">£26.00</div>
+          <div class="menu-card-tags"><span class="tag tag-s">Signature</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🍢</span>
+          <h3>Chicken Tikka</h3>
+          <p>Yoghurt and spice marinated thigh, cooked in the tandoor until perfectly smoky.</p>
+          <div class="menu-card-price">£17.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🐟</span>
+          <h3>Ajwain Salmon</h3>
+          <p>Fillet of Atlantic salmon with carom seed crust, lemon and fennel salad.</p>
+          <div class="menu-card-price">£21.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🌿</span>
+          <h3>Paneer Tikka</h3>
+          <p>House-made paneer with peppers, onions and green herb marinade, from the tandoor.</p>
+          <div class="menu-card-price">£15.00</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegetarian</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🦐</span>
+          <h3>Tiger Prawn Grill</h3>
+          <p>Whole tiger prawns with chilli-lime butter, cooked to order over intense heat.</p>
+          <div class="menu-card-price">£24.00</div>
+          <div class="menu-card-tags"><span class="tag tag-s">Spicy</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥩</span>
+          <h3>Mixed Grill Platter</h3>
+          <p>A feast of tandoori chicken, seekh kebab, lamb chop and paneer. For two to share.</p>
+          <div class="menu-card-price">£42.00</div>
+          <div class="menu-card-tags"><span class="tag tag-s">Sharing</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="curries" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <span class="menu-card-emoji">🫕</span>
+          <h3>Butter Chicken</h3>
+          <p>Slow-cooked chicken in a rich, velvety tomato and butter sauce. A timeless classic.</p>
+          <div class="menu-card-price">£18.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🐟</span>
+          <h3>Coastal Fish Curry</h3>
+          <p>Hake in a golden turmeric and coconut broth with curry leaves and mustard seeds.</p>
+          <div class="menu-card-price">£20.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥘</span>
+          <h3>Lamb Kofta Curry</h3>
+          <p>Spiced lamb meatballs in Mughal-style gravy, finished with rosewater and saffron.</p>
+          <div class="menu-card-price">£19.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🌱</span>
+          <h3>Dal Makhani</h3>
+          <p>Black lentils slow-cooked overnight with butter and cream. Pure comfort in a bowl.</p>
+          <div class="menu-card-price">£13.00</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegetarian</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥥</span>
+          <h3>Handi Masala Kalia</h3>
+          <p>Masalchi's signature clay pot dish — slow-cooked with whole spices and aromatic ghee.</p>
+          <div class="menu-card-price">£22.00</div>
+          <div class="menu-card-tags"><span class="tag tag-s">Signature</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🧆</span>
+          <h3>Chana Masala</h3>
+          <p>Punjab-style chickpea curry with tamarind, ginger and hand-blended spice masala.</p>
+          <div class="menu-card-price">£14.00</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="drinks" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥭</span>
+          <h3>Mango Lassi Fizz</h3>
+          <p>Alphonso mango, house-churned yoghurt, cardamom and prosecco. Pure joy.</p>
+          <div class="menu-card-price">£9.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🍸</span>
+          <h3>Desi Negroni</h3>
+          <p>Gin infused with chai, Campari, sweet vermouth and a star anise garnish.</p>
+          <div class="menu-card-price">£11.50</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">☕</span>
+          <h3>Masala Chai Martini</h3>
+          <p>Vodka, spiced chai syrup, vanilla and a dash of cardamom bitters. Bold and warm.</p>
+          <div class="menu-card-price">£12.00</div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🍮</span>
+          <h3>Gulab Jamun</h3>
+          <p>Warm milk dumplings in rose syrup with a scoop of saffron kulfi ice cream.</p>
+          <div class="menu-card-price">£7.50</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegetarian</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🍨</span>
+          <h3>Kulfi Platter</h3>
+          <p>A trio of house-made Indian ice cream – pistachio, saffron and rose with falooda.</p>
+          <div class="menu-card-price">£9.50</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegetarian</span></div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🥤</span>
+          <h3>Jaljeera Lemonade</h3>
+          <p>A tangy Indian street drink of lemon, mint, cumin and black salt. Non-alcoholic.</p>
+          <div class="menu-card-price">£5.00</div>
+          <div class="menu-card-tags"><span class="tag tag-v">Vegan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal">
+      <a href="#reservation" class="btn-primary">Book a Table</a>
+      &nbsp;&nbsp;&nbsp;
+      <a href="https://masalchi.co.uk/restaurant-wembley-park-indian-street-food/" target="_blank" class="btn-outline">Full Menu PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="section-label reveal" style="justify-content:center;"><span style="display:none;"></span>The Masalchi Experience</div>
+      <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Why <em>Masalchi</em><br>Is Like Nowhere Else</h2>
+      <div class="divider reveal reveal-delay-2" style="margin:2rem auto;"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal reveal-delay-1">
+        <span class="exp-icon">👨‍🍳</span>
+        <h3>Michelin Heritage</h3>
+        <p>Created by Atul Kochhar, the first Indian chef awarded a Michelin star in the UK. Every dish reflects decades of mastery.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <span class="exp-icon">🌶️</span>
+        <h3>Authentic Spice Craft</h3>
+        <p>We grind our own masalas in-house, sourcing whole spices from specialist suppliers across India and beyond.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-3">
+        <span class="exp-icon">🍹</span>
+        <h3>Desi Cocktails</h3>
+        <p>London's most adventurous Indian-inspired cocktail menu. From chai martinis to mango lassi fizz — expect the unexpected.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-4">
+        <span class="exp-icon">🎉</span>
+        <h3>Private Events</h3>
+        <p>Birthdays, corporate dinners, pre-show feasts. Our private dining spaces transform for every occasion, large or intimate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:0;">
+  <div class="gallery-header section-inner">
+    <div class="section-label reveal">Gallery</div>
+    <h2 class="section-title reveal reveal-delay-1">Feast Your <em>Eyes</em></h2>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gal-item gal-1" onclick="openLightbox(this)">
+      <img src="https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-restaurant-wembley-park-masalchi.jpg" alt="Masalchi restaurant interior" loading="lazy">
+      <div class="gal-item-overlay"></div>
+    </div>
+    <div class="gal-item gal-2" onclick="openLightbox(this)">
+      <img src="https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-food-wembley-restaurant.jpg" alt="Indian food at Masalchi" loading="lazy">
+      <div class="gal-item-overlay"></div>
+    </div>
+    <div class="gal-item gal-3" onclick="openLightbox(this)">
+      <img src="https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/masalchi-cocktails-indian-restaurant-wembley.jpg" alt="Cocktails at Masalchi" loading="lazy">
+      <div class="gal-item-overlay"></div>
+    </div>
+    <div class="gal-item gal-4" onclick="openLightbox(this)">
+      <img src="https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2025/02/indian-restaurant-wembley-stadium-masalchi.jpg" alt="Masalchi dishes" loading="lazy">
+      <div class="gal-item-overlay"></div>
+    </div>
+    <div class="gal-item gal-5" onclick="openLightbox(this)">
+      <img src="https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/04/masalchi-restaurant-wembley-park-food.jpg" alt="Masalchi street food" loading="lazy">
+      <div class="gal-item-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-inner">
+    <div class="section-label reveal">What's On</div>
+    <h2 class="section-title reveal reveal-delay-1">Celebrate <em>Every Season</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+  </div>
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <div class="event-bg" style="background-image: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-restaurant-wembley-park-masalchi.jpg');"></div>
+      <div class="event-overlay"></div>
+      <div class="event-content">
+        <div class="event-date">Now — 18th March</div>
+        <h3>Ramadan at Masalchi</h3>
+        <p>A special Iftar menu celebrating the spirit of Ramadan — feast dishes, sharing platters and sweet treats for after sunset.</p>
+        <a href="https://masalchi.co.uk" target="_blank" class="event-link">Discover More</a>
+      </div>
+    </div>
+    <div class="event-card reveal reveal-delay-1">
+      <div class="event-bg" style="background-image: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2025/02/indian-restaurant-wembley-stadium-masalchi.jpg');"></div>
+      <div class="event-overlay"></div>
+      <div class="event-content">
+        <div class="event-date">14th & 15th March</div>
+        <h3>Mother's Day</h3>
+        <p>Treat Mum to a day of indulgence — our curated Mother's Day menu features champagne welcome, sharing plates, and floral desserts.</p>
+        <a href="https://masalchi.co.uk" target="_blank" class="event-link">Discover More</a>
+      </div>
+    </div>
+    <div class="event-card reveal reveal-delay-2">
+      <div class="event-bg" style="background-image: url('https://d1051voapxoh5s.cloudfront.net/wp-content/uploads/2024/09/indian-food-wembley-restaurant.jpg');"></div>
+      <div class="event-overlay"></div>
+      <div class="event-content">
+        <div class="event-date">1st – 5th April</div>
+        <h3>Easter at Masalchi</h3>
+        <p>An Easter feast with Indian flair — special menus, spiced spring cocktails and a warm, festive atmosphere for the whole family.</p>
+        <a href="https://masalchi.co.uk" target="_blank" class="event-link">Discover More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote">
+  <div class="quote-text reveal">
+    "Food is the universal language of love, community and celebration. At Masalchi, we don't just cook — we tell the story of India, one plate at a time."
+  </div>
+  <div class="quote-attr reveal reveal-delay-1">— Atul Kochhar, Executive Chef & Founder</div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-inner">
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="section-label reveal">Find Us</div>
+        <h2 class="section-title reveal reveal-delay-1">Visit <em>Masalchi</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+
+        <div class="location-detail reveal reveal-delay-2">
+          <div class="location-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>2 Wembley Park Boulevard<br>Wembley, HA9 0HP<br>London, United Kingdom</p>
+          </div>
+        </div>
+
+        <div class="location-detail reveal reveal-delay-3">
+          <div class="location-icon">🕐</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <div class="hours-grid">
+              <p class="hours-row"><strong>Mon – Thu</strong></p>
+              <p class="hours-row">11am – 10pm</p>
+              <p class="hours-row"><strong>Fri – Sat</strong></p>
+              <p class="hours-row">11am – 10:30pm</p>
+              <p class="hours-row"><strong>Sunday</strong></p>
+              <p class="hours-row">11:30am – 9:30pm</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-detail reveal reveal-delay-3">
+          <div class="location-icon">🚇</div>
+          <div>
+            <h4>Getting Here</h4>
+            <p>Underground: Wembley Park (Jubilee & Metropolitan lines)<br>Overground: Wembley Central<br>Nearest Parking: Red Car Park (5 min walk)</p>
+          </div>
+        </div>
+
+        <div class="location-detail reveal reveal-delay-4">
+          <div class="location-icon">📞</div>
+          <div>
+            <h4>Reservations</h4>
+            <a href="tel:+442036679990" class="tel">020 3667 9990</a>
+            <p><a href="mailto:reservations@masalchi.co.uk">reservations@masalchi.co.uk</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="map-placeholder">
+          <div class="map-placeholder-icon">🗺️</div>
+          <p><strong style="color:var(--cream);font-size:1.1rem;">Masalchi by Atul Kochhar</strong><br>2 Wembley Park Boulevard, Wembley HA9 0HP<br><br>Just steps from Wembley Stadium &amp; OVO Arena.<br>Two stops from central London.</p>
+          <a href="https://www.google.co.uk/maps/dir/Current+Location/Masalchi+by+Atul+Kochhar,+2+Wembley+Park+Blvd,+Wembley+Park,+Wembley+HA9+0HP" target="_blank">Get Directions →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="section-inner">
+    <div class="reservation-inner">
+      <div class="section-label reveal">Reserve</div>
+      <h2 class="section-title reveal reveal-delay-1">Book Your <em>Table</em></h2>
+      <p class="reveal reveal-delay-2">Join us at Masalchi for an unforgettable dining experience. Reserve online, or call us directly. For groups of 10+, private dining, or events, please use the enquiry form below.</p>
+
+      <div class="reservation-form reveal reveal-delay-3">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+44 ...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select>
+              <option value="" disabled selected>Select time</option>
+              <option>11:00</option><option>11:30</option><option>12:00</option>
+              <option>12:30</option><option>13:00</option><option>13:30</option>
+              <option>14:00</option><option>18:00</option><option>18:30</option>
+              <option>19:00</option><option>19:30</option><option>20:00</option>
+              <option>20:30</option><option>21:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select>
+              <option value="" disabled selected>Select guests</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9</option><option>10+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion (Optional)</label>
+            <select>
+              <option value="" disabled selected>Select occasion</option>
+              <option>Birthday</option><option>Anniversary</option>
+              <option>Corporate</option><option>Pre-show dinner</option>
+              <option>Family gathering</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Dietary requirements, allergies, or any special requests..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn-primary" onclick="handleReservation()" style="width:100%; padding:18px; font-size:0.75rem; cursor:pointer;">Reserve My Table</button>
+        </div>
+        <p style="font-size:0.72rem; color:var(--text-muted); margin-top:1rem;">
+          Or book instantly via <a href="https://www.opentable.co.uk/restref/client/?restref=259911" target="_blank" style="color:var(--gold);">OpenTable</a> · Call <a href="tel:+442036679990" style="color:var(--gold);">020 3667 9990</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">Masalchi</div>
+      <div class="brand-sub">by Atul Kochhar · Modern Indian · Wembley Park</div>
+      <p>Celebrating the vibrant soul of India in the heart of London. Casual, bold, and utterly unforgettable — every single visit.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/masalchi_wembley/" target="_blank" class="social-link" title="Instagram">&#x1F4F7;</a>
+        <a href="https://www.facebook.com/people/Masalchi-by-Atul-Kochhar/100076200069283/" target="_blank" class="social-link" title="Facebook">f</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#events">What's On</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#location">Visit</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Dine With Us</h4>
+      <ul>
+        <li><a href="https://masalchi.co.uk/restaurant-wembley-park-celebrate-private-events/" target="_blank">Private Dining</a></li>
+        <li><a href="https://masalchi.co.uk/restaurant-wembley-park-dining-gift-cards-vouchers/" target="_blank">Gift Vouchers</a></li>
+        <li><a href="https://www.ubereats.com/gb/store/masalchi-by-atul-kochhar/GPoMwn60V42PuCx4VrcDug" target="_blank">UberEats Delivery</a></li>
+        <li><a href="https://deliveroo.co.uk/menu/london/wembley-stadium/masalchi-by-atul-kochhar" target="_blank">Deliveroo</a></li>
+        <li><a href="https://masalchi.co.uk/restaurant-wembley-park-subscribe-atul-kochhar/" target="_blank">Subscribe to News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+442036679990" class="tel">020 3667 9990</a>
+      <p>
+        2 Wembley Park Boulevard<br>
+        Wembley, HA9 0HP<br>
+        London, UK<br><br>
+        <a href="mailto:reservations@masalchi.co.uk" style="color:var(--gold);">reservations@masalchi.co.uk</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Masalchi by Atul Kochhar. All rights reserved.</p>
+    <p>
+      <a href="https://masalchi.co.uk/restaurant-wembley-park-privacy-atul-kochhar/" target="_blank" style="color:rgba(245,237,216,0.3); text-decoration:none;">Privacy</a>
+      &ensp;·&ensp;
+      <a href="https://masalchi.co.uk/restaurant-wembley-park-terms-atul-kochhar/" target="_blank" style="color:rgba(245,237,216,0.3); text-decoration:none;">Terms</a>
+      &ensp;·&ensp;
+      <a href="https://atulkochhar.com/" target="_blank" style="color:rgba(245,237,216,0.3); text-decoration:none;">Atul Kochhar Restaurants</a>
+    </p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- SUCCESS TOAST -->
+<div id="toast" style="position:fixed;bottom:2rem;right:2rem;background:var(--gold);color:var(--warm-black);padding:1.2rem 2rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;transform:translateY(200%);transition:transform 0.4s ease;z-index:5000;border-radius:2px;">
+  ✓ Enquiry sent — we'll be in touch soon!
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+function animateRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px'; requestAnimationFrame(animateRing); }
+animateRing();
+document.querySelectorAll('a, button, .menu-card, .exp-card, .gal-item, .event-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; cursorRing.style.width = '60px'; cursorRing.style.height = '60px'; cursorRing.style.opacity = '0.8'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; cursorRing.style.width = '40px'; cursorRing.style.height = '40px'; cursorRing.style.opacity = '0.5'; });
+});
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// Menu tabs
+function switchTab(btn, id) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// Mobile menu
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Lightbox
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  document.getElementById('lightboxImg').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Toast notification
+function handleReservation() {
+  const toast = document.getElementById('toast');
+  toast.style.transform = 'translateY(0)';
+  setTimeout(() => { toast.style.transform = 'translateY(200%)'; }, 3500);
+}
+
+// Smooth anchor scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
